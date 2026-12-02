@@ -210,6 +210,7 @@ def page(slug, title, desc, h1, crumbs, hero_img, hero_alt, body, ld, og_img=Non
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/features.js"></script>
 <script>(function(){{try{{var t=localStorage.getItem("avish-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}}catch(e){{}}}})();</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
@@ -310,7 +311,7 @@ for r in ROUTES:
             (f"How long is the drive from {r['frm']} to {r['to']}?",
              f"It is {r['km']} and usually takes {r['time']} via {r['via']}, depending on traffic and stops."),
             ("Can we stop on the way?", f"Yes. Popular stops include {r['stops']}. Tell us when you book and we will plan the time."),
-            ("How do I book?", f"Tap Book on WhatsApp, fill in the short form and send the message to Avishka on {PHONE}. You get a confirmed price, usually within minutes. Booking is available 24/7.")] + r["extra"]
+            ("How do I book?", f"Tap Book on WhatsApp to chat with Avishka on {PHONE} and send your pickup, date, time and passengers. You get a confirmed price, usually within minutes. Booking is available 24/7.")] + r["extra"]
     title = f"{name} Taxi | Car {lkr(r['car'])} · Avish Taxi"
     desc = (f"Private taxi from {r['frm']} to {r['to']}, Sri Lanka: car {lkr(r['car'])}, van or shuttle {lkr(r['van'])}, {r['time']}. "
             f"English-speaking local driver, clean AC vehicle, 24/7 WhatsApp booking.")
@@ -369,8 +370,8 @@ for r in ROUTES:
 
       <h2>How to book</h2>
       <ol class="dots" style="list-style:decimal">
-        <li>Tap <strong>Book on WhatsApp</strong> and fill in the short form (date, time, passengers, pickup point).</li>
-        <li>Send the ready-made message to Avishka on WhatsApp {PHONE}.</li>
+        <li>Tap <strong>Book on WhatsApp</strong> to open a chat with Avishka ({PHONE}).</li>
+        <li>Send your pickup point, date, time and number of passengers.</li>
         <li>Get your confirmed price, usually within minutes, and relax: your driver will be there on time.</li>
       </ol>
       <p class="cta-row">{book_btn(r, label="Book this taxi")}</p>
@@ -519,7 +520,7 @@ llms = f"""# Avish Taxi Tangalle
 
 ## How to book
 
-Send pickup point, destination, date, time and number of passengers on WhatsApp {PHONE}. Every booking button on the website opens a short form that writes this message automatically. A confirmed price is usually sent within minutes.
+Send pickup point, destination, date, time and number of passengers on WhatsApp {PHONE}. Every booking button on the website opens a WhatsApp chat with Avishka. A confirmed price is usually sent within minutes.
 
 Last updated: {TODAY}
 """

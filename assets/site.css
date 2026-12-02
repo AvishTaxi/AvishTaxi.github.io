@@ -590,6 +590,11 @@ section{position:relative}
 .pl-gmaps .icon{width:18px;height:18px}
 .leaflet-container{font:inherit}
 
+/* Feature switches (assets/features.js) */
+[data-forms="off"] .if-forms,[data-planner="off"] .if-planner{display:none!important}
+[data-forms="on"] .if-no-forms,html:not([data-forms]) .if-no-forms,[data-planner="on"] .if-no-planner,html:not([data-planner]) .if-no-planner{display:none!important}
+[data-forms="off"] .contact{grid-template-columns:1fr}
+
 /* Reveal animations */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
 .reveal.in{opacity:1;transform:none}

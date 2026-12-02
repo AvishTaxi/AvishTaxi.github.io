@@ -53,6 +53,7 @@
   /* Apply saved / system theme before first paint (prevents a flash) */
   (function(){try{var t=localStorage.getItem("avish-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
 </script>
+<script src="assets/features.js"></script>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -501,7 +502,7 @@
      "name": "How do I book a taxi in Tangalle?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The fastest way is WhatsApp. Send your pickup, destination, date, time and number of passengers, and you'll get a fixed price and confirmation. You can also use the booking form below or call directly."
+      "text": "The fastest way is WhatsApp. Send your pickup, destination, date, time and number of passengers, and you'll get a fixed price and confirmation. You can also call directly."
      }
     },
     {
@@ -1167,6 +1168,11 @@ section{position:relative}
 .pl-gmaps .icon{width:18px;height:18px}
 .leaflet-container{font:inherit}
 
+/* Feature switches (assets/features.js) */
+[data-forms="off"] .if-forms,[data-planner="off"] .if-planner{display:none!important}
+[data-forms="on"] .if-no-forms,html:not([data-forms]) .if-no-forms,[data-planner="on"] .if-no-planner,html:not([data-planner]) .if-no-planner{display:none!important}
+[data-forms="off"] .contact{grid-template-columns:1fr}
+
 /* Reveal animations */
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease-out,transform .6s ease-out}
 .reveal.in{opacity:1;transform:none}
@@ -1270,7 +1276,7 @@ section{position:relative}
   <a class="link" href="#home">Home <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="#services">Services <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="#pricing">Routes &amp; Prices <svg class="icon"><use href="#i-arrow"/></svg></a>
-  <a class="link" href="#planner">Trip planner <svg class="icon"><use href="#i-arrow"/></svg></a>
+  <a class="link if-planner" href="#planner">Trip planner <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="#tours">Tours <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="#gallery">Gallery <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="#fleet">Fleet <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -1305,7 +1311,8 @@ section{position:relative}
         <a class="btn btn-wa btn-lg" href="https://wa.me/94765627939" data-wa="Hi Avishka, I'd like to book a taxi from [location] to [destination] on [date]." data-book="taxi" target="_blank" rel="noopener">
           <svg class="icon"><use href="#i-wa"/></svg>Book via WhatsApp
         </a>
-        <a class="btn btn-ghost btn-lg" href="#planner">Plan your trip <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg if-planner" href="#planner">Plan your trip <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost btn-lg if-no-planner" href="#services">View services <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="trust" aria-label="Why travellers book with us">
         <li><svg class="icon"><use href="#i-clock"/></svg>24/7 Available</li>
@@ -1336,7 +1343,7 @@ section{position:relative}
       <h2 id="how-title">Book your Tangalle taxi in 3 simple steps</h2>
     </div>
     <ol class="steps">
-      <li class="reveal"><span class="num">1</span><h3>Send your trip</h3><p>Message pickup, destination, date, time and passengers on WhatsApp, or use the booking form.</p></li>
+      <li class="reveal"><span class="num">1</span><h3>Send your trip</h3><p>Message your pickup, destination, date, time and passengers to Avishka on WhatsApp.</p></li>
       <li class="reveal d1"><span class="num">2</span><h3>Get a fixed LKR price</h3><p>You receive one clear price per vehicle, usually within minutes. No meters, no surprises.</p></li>
       <li class="reveal d2"><span class="num">3</span><h3>Relax and ride</h3><p>Your driver is waiting on time, at arrivals or at your hotel, in a clean air-conditioned vehicle.</p></li>
     </ol>
@@ -1501,8 +1508,9 @@ section{position:relative}
 
       <aside class="quote-card reveal d1" aria-labelledby="quote-title">
         <h3 id="quote-title">Get a quick quote</h3>
-        <p>Going somewhere else? Tell us where and we'll reply with our best price.</p>
-        <form id="quick-quote" novalidate>
+        <p>Going somewhere else? Message us where and when, and we'll reply with our best price.</p>
+        <a class="btn btn-wa btn-block if-no-forms" href="https://wa.me/94765627939" data-wa="Hi Avishka, I'd like a price for a taxi from [location] to [destination] on [date]." target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Get price on WhatsApp</a>
+        <form id="quick-quote" class="if-forms" novalidate>
           <label for="qq-from">Pickup</label>
           <input id="qq-from" name="from" placeholder="e.g. Tangalle hotel" autocomplete="off">
           <label for="qq-to">Destination</label>
@@ -1517,15 +1525,15 @@ section{position:relative}
 </section>
 
 <!-- ============ Trip planner ============ -->
-<section class="section" id="planner" aria-labelledby="planner-title">
+<section class="section if-planner" id="planner" aria-labelledby="planner-title">
   <div class="wrap">
     <div class="section-head center reveal">
       <span class="eyebrow">Route planning</span>
       <h2 id="planner-title">Plan your ride: real road distance &amp; time</h2>
-      <p>Choose your pickup and drop-off, pick the date, time and vehicle, and send your booking to Avishka on WhatsApp. The route follows the real roads of Sri Lanka.</p>
+      <p>Choose your pickup and drop-off to see the route, road distance and driving time on the map, then book with Avishka on WhatsApp. The route follows the real roads of Sri Lanka.</p>
     </div>
 
-    <ol class="pl-steps" aria-label="Booking steps">
+    <ol class="pl-steps if-forms" aria-label="Booking steps">
       <li class="on" data-s="1"><span>1</span>Enter ride details</li>
       <li data-s="2"><span>2</span>Choose a vehicle</li>
       <li data-s="3"><span>3</span>Confirm &amp; book</li>
@@ -1535,7 +1543,7 @@ section{position:relative}
       <form class="pl-panel" id="pl-form" novalidate autocomplete="off">
         <!-- Step 1: ride details -->
         <div class="pl-step" data-step="1">
-          <div class="pl-two">
+          <div class="pl-two if-forms">
             <div class="pl-field"><label for="pl-date">Pickup date</label><input type="date" id="pl-date" required></div>
             <div class="pl-field"><label for="pl-time">Pickup time</label><input type="time" id="pl-time" value="09:00" required></div>
           </div>
@@ -1571,7 +1579,8 @@ section{position:relative}
             <button type="button" data-pl="Tangalle|Mirissa">Tangalle → Mirissa</button>
             <button type="button" data-pl="Tangalle|Galle Fort">Tangalle → Galle</button>
           </div>
-          <button class="btn btn-primary btn-block btn-lg" type="submit" id="pl-go">Next: choose vehicle →</button>
+          <button class="btn btn-primary btn-block btn-lg if-forms" type="submit" id="pl-go">Next: choose vehicle →</button>
+          <a class="btn btn-wa btn-block btn-lg if-no-forms" id="pl-wa" href="https://wa.me/94765627939" data-wa="" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Book on WhatsApp</a>
         </div>
 
         <!-- Step 2: vehicle -->
@@ -1986,7 +1995,7 @@ section{position:relative}
     <div class="faq">
       <details class="reveal" open>
         <summary>How do I book a taxi in Tangalle?<svg class="icon"><use href="#i-chev"/></svg></summary>
-        <p>The fastest way is WhatsApp. Send your pickup, destination, date, time and number of passengers, and you'll get a fixed price and confirmation. You can also use the booking form below or call directly.</p>
+        <p>The fastest way is WhatsApp. Send your pickup, destination, date, time and number of passengers, and you'll get a fixed price and confirmation. You can also call directly.</p>
       </details>
       <details class="reveal">
         <summary>Will you meet me at Colombo Airport?<svg class="icon"><use href="#i-chev"/></svg></summary>
@@ -2030,7 +2039,7 @@ section{position:relative}
     <div class="section-head reveal">
       <span class="eyebrow">Book your ride</span>
       <h2 id="contact-title">Ready when you are, 24/7</h2>
-      <p>Message on WhatsApp for the fastest reply, or send your trip details with the form and we'll get back to you with our best price.</p>
+      <p>Message on WhatsApp for the fastest reply, or call. We'll get back to you with our best price.</p>
     </div>
 
     <div class="contact">
@@ -2052,7 +2061,7 @@ section{position:relative}
         </div>
       </div>
 
-      <form class="form reveal d1" id="booking-form" novalidate>
+      <form class="form reveal d1 if-forms" id="booking-form" novalidate>
         <h3>Request a booking</h3>
         <p>We'll confirm availability and our best price, usually within the hour.</p>
         <div class="fields">
@@ -2115,7 +2124,7 @@ section{position:relative}
         <ul>
           <li><a href="#services">Services</a></li>
           <li><a href="#pricing">Routes &amp; prices</a></li>
-          <li><a href="#planner">Trip planner</a></li>
+          <li class="if-planner"><a href="#planner">Trip planner</a></li>
           <li><a href="#tours">Day tours</a></li>
           <li><a href="#gallery">Gallery</a></li>
         <li><a href="#fleet">Fleet</a></li>
@@ -2217,6 +2226,7 @@ const CONFIG = {
 
 (function () {
   "use strict";
+  const FEATURES = Object.assign({ bookingForms: true, tripPlanner: true }, window.AVISH_FEATURES || {});
   document.body.classList.remove("no-js");
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -2224,7 +2234,8 @@ const CONFIG = {
   const waUrl = (msg) => "https://wa.me/" + CONFIG.whatsapp + (msg ? "?text=" + encodeURIComponent(msg) : "");
 
   /* ---- Contact links ---- */
-  $$("[data-wa]").forEach(a => { a.href = waUrl(a.getAttribute("data-wa")); });
+  // With booking forms off, every WhatsApp button simply opens the chat (no pre-written message).
+  $$("[data-wa]").forEach(a => { a.href = waUrl(FEATURES.bookingForms ? a.getAttribute("data-wa") : ""); });
   $$("[data-tel]").forEach(a => { a.href = "tel:+" + CONFIG.whatsapp; });
   $$("[data-mail]").forEach(a => {
     if (CONFIG.email) { a.href = "mailto:" + CONFIG.email; a.hidden = false; return; }
@@ -2524,7 +2535,7 @@ const CONFIG = {
     if (first && window.innerWidth > 600) first.focus();
   };
 
-  if (bk && typeof bk.showModal === "function") {
+  if (FEATURES.bookingForms && bk && typeof bk.showModal === "function") {
     document.addEventListener("click", e => {
       const el = e.target.closest("[data-book]");
       if (!el || e.ctrlKey || e.metaKey) return;
@@ -2562,7 +2573,7 @@ const CONFIG = {
 
   /* ---- Trip planner: 3 steps, real road routing (OSRM / Valhalla), place suggestions (Photon / Nominatim), Leaflet map ---- */
   const plForm = $("#pl-form");
-  if (plForm) {
+  if (plForm && FEATURES.tripPlanner) {
     // Avishka's set prices [car, van/shuttle] for direct trips, matched in either direction.
     const PRICES = [
       [/tangalle|goyambokka/i, /colombo airport|\bcmb\b|katunayake|bandaranaike/i, 25000, 33000],
@@ -2801,6 +2812,7 @@ const CONFIG = {
 
     plForm.addEventListener("submit", async e => {
       e.preventDefault();
+      if (!FEATURES.bookingForms) { clearTimeout(autoT); computeRoute(true).catch(() => {}); return; }   // forms off: just show the route
       const ins = placeInputs();
       let bad = null;
       [$("#pl-date"), $("#pl-time"), ...ins].forEach(i => { const no = !i.value.trim(); i.setAttribute("aria-invalid", no ? "true" : "false"); if (no && !bad) bad = i; });

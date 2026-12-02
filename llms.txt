@@ -40,6 +40,6 @@
 
 ## How to book
 
-Send pickup point, destination, date, time and number of passengers on WhatsApp +94 76 562 7939. Every booking button on the website opens a short form that writes this message automatically. A confirmed price is usually sent within minutes.
+Send pickup point, destination, date, time and number of passengers on WhatsApp +94 76 562 7939. Every booking button on the website opens a WhatsApp chat with Avishka. A confirmed price is usually sent within minutes.
 
 Last updated: 2026-11-05

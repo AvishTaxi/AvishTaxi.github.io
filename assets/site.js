@@ -20,6 +20,7 @@ const CONFIG = {
 
 (function () {
   "use strict";
+  const FEATURES = Object.assign({ bookingForms: true, tripPlanner: true }, window.AVISH_FEATURES || {});
   document.body.classList.remove("no-js");
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -27,7 +28,8 @@ const CONFIG = {
   const waUrl = (msg) => "https://wa.me/" + CONFIG.whatsapp + (msg ? "?text=" + encodeURIComponent(msg) : "");
 
   /* ---- Contact links ---- */
-  $$("[data-wa]").forEach(a => { a.href = waUrl(a.getAttribute("data-wa")); });
+  // With booking forms off, every WhatsApp button simply opens the chat (no pre-written message).
+  $$("[data-wa]").forEach(a => { a.href = waUrl(FEATURES.bookingForms ? a.getAttribute("data-wa") : ""); });
   $$("[data-tel]").forEach(a => { a.href = "tel:+" + CONFIG.whatsapp; });
   $$("[data-mail]").forEach(a => {
     if (CONFIG.email) { a.href = "mailto:" + CONFIG.email; a.hidden = false; return; }
@@ -327,7 +329,7 @@ const CONFIG = {
     if (first && window.innerWidth > 600) first.focus();
   };
 
-  if (bk && typeof bk.showModal === "function") {
+  if (FEATURES.bookingForms && bk && typeof bk.showModal === "function") {
     document.addEventListener("click", e => {
       const el = e.target.closest("[data-book]");
       if (!el || e.ctrlKey || e.metaKey) return;
@@ -365,7 +367,7 @@ const CONFIG = {
 
   /* ---- Trip planner: 3 steps, real road routing (OSRM / Valhalla), place suggestions (Photon / Nominatim), Leaflet map ---- */
   const plForm = $("#pl-form");
-  if (plForm) {
+  if (plForm && FEATURES.tripPlanner) {
     // Avishka's set prices [car, van/shuttle] for direct trips, matched in either direction.
     const PRICES = [
       [/tangalle|goyambokka/i, /colombo airport|\bcmb\b|katunayake|bandaranaike/i, 25000, 33000],
@@ -604,6 +606,7 @@ const CONFIG = {
 
     plForm.addEventListener("submit", async e => {
       e.preventDefault();
+      if (!FEATURES.bookingForms) { clearTimeout(autoT); computeRoute(true).catch(() => {}); return; }   // forms off: just show the route
       const ins = placeInputs();
       let bad = null;
       [$("#pl-date"), $("#pl-time"), ...ins].forEach(i => { const no = !i.value.trim(); i.setAttribute("aria-invalid", no ? "true" : "false"); if (no && !bad) bad = i; });

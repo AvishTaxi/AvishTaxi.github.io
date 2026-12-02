@@ -14,6 +14,7 @@ It's plain HTML, CSS and JavaScript with no build step. GitHub Pages serves it s
 | `colombo-airport-to-tangalle-taxi/`, `mattala-airport-to-tangalle-taxi/`, `tangalle-to-*-taxi/` | One landing page per taxi route (price, time, route, FAQ, booking), each targeting the search people actually type, e.g. "Colombo Airport to Tangalle taxi" |
 | `sri-lanka-taxi-guide/` | Guide for foreign visitors: how taxis work in Sri Lanka, prices, tips |
 | `assets/site.css`, `assets/site.js` | Shared styles and script for the landing pages, copied from `index.html` by the build script |
+| `assets/features.js` | **Feature switches**: turn the booking forms and the trip planner on or off (see below) |
 | `tools/build_pages.py` | Builds the landing pages, `llms.txt` and `sitemap.xml`. Run `python3 tools/build_pages.py` after changing `index.html`, prices or route text |
 | `llms.txt` | Plain-language summary of the business, prices and pages for AI assistants (ChatGPT, Claude, Perplexity, Gemini) |
 | `57a3ff78275181cb643afdca11d016fc.txt` | IndexNow key, lets Bing, Yandex and other engines be told instantly when pages change |
@@ -23,6 +24,26 @@ It's plain HTML, CSS and JavaScript with no build step. GitHub Pages serves it s
 | `favicon.svg`, `*.png`, `site.webmanifest` | Icons and "Add to home screen" support |
 | `robots.txt`, `sitemap.xml` | Help search engines and AI crawlers find and index every page (the sitemap also lists the images) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+## Turn features on or off (one change, auto-deploys)
+
+Open [`assets/features.js`](assets/features.js) on GitHub, click the pencil (Edit), change `true` / `false`, and press **Commit changes**. GitHub Pages republishes the site in about a minute. Nothing else needs to change and no build step is needed.
+
+```js
+window.AVISH_FEATURES = {
+  bookingForms: false,  // false = every WhatsApp button opens the chat with Avishka straight away
+                        // true  = buttons first open a short booking form that writes the WhatsApp message
+  tripPlanner: true     // true = show the "Plan your ride" map planner, false = hide it everywhere
+};
+```
+
+| Setting | What visitors see |
+|---|---|
+| `bookingForms: false` (current) | All WhatsApp / Book buttons open `wa.me/94765627939` directly with no pre-written message. The quick-quote card and the "Request a booking" form are replaced by a WhatsApp button. The trip planner shows the route, road distance and time, then a **Book on WhatsApp** button. |
+| `bookingForms: true` | Each button opens a short form for that request, which writes the WhatsApp message. Quick-quote card, booking form and the planner's vehicle/confirm steps are shown. |
+| `tripPlanner: false` | The planner section, its menu and footer links are hidden; the hero's second button becomes "View services". |
+
+Tip: hard-refresh the page (or open it in a private tab) after a change, as browsers may keep the old file for a few minutes.
 
 ## Contact details
 

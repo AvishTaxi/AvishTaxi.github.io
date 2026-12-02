@@ -27,6 +27,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/assets/features.js"></script>
 <script>(function(){try{var t=localStorage.getItem("avish-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/site.css">
 <script type="application/ld+json">
@@ -151,7 +152,7 @@
      "name": "How do I book?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Tap Book on WhatsApp, fill in the short form and send the message to Avishka on +94 76 562 7939. You get a confirmed price, usually within minutes. Booking is available 24/7."
+      "text": "Tap Book on WhatsApp to chat with Avishka on +94 76 562 7939 and send your pickup, date, time and passengers. You get a confirmed price, usually within minutes. Booking is available 24/7."
      }
     },
     {
@@ -254,7 +255,7 @@
   <a class="link" href="/">Home <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="/#services">Services <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="/#pricing">Routes &amp; Prices <svg class="icon"><use href="#i-arrow"/></svg></a>
-  <a class="link" href="/#planner">Trip planner <svg class="icon"><use href="#i-arrow"/></svg></a>
+  <a class="link if-planner" href="/#planner">Trip planner <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="/#tours">Tours <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="/#gallery">Gallery <svg class="icon"><use href="#i-arrow"/></svg></a>
   <a class="link" href="/#fleet">Fleet <svg class="icon"><use href="#i-arrow"/></svg></a>
@@ -319,8 +320,8 @@
 
       <h2>How to book</h2>
       <ol class="dots" style="list-style:decimal">
-        <li>Tap <strong>Book on WhatsApp</strong> and fill in the short form (date, time, passengers, pickup point).</li>
-        <li>Send the ready-made message to Avishka on WhatsApp +94 76 562 7939.</li>
+        <li>Tap <strong>Book on WhatsApp</strong> to open a chat with Avishka (+94 76 562 7939).</li>
+        <li>Send your pickup point, date, time and number of passengers.</li>
         <li>Get your confirmed price, usually within minutes, and relax: your driver will be there on time.</li>
       </ol>
       <p class="cta-row"><a class="btn btn-wa btn-lg" href="https://wa.me/94765627939" data-wa="Hi Avishka, I&#x27;d like to book a taxi from Tangalle to Ella on [date]." data-book="route" data-from="Tangalle" data-to="Ella" target="_blank" rel="noopener"><svg class="icon"><use href="#i-wa"/></svg>Book this taxi</a></p>
@@ -346,7 +347,7 @@
       </details>
       <details>
         <summary>How do I book?<svg class="icon"><use href="#i-chev"/></svg></summary>
-        <p>Tap Book on WhatsApp, fill in the short form and send the message to Avishka on +94 76 562 7939. You get a confirmed price, usually within minutes. Booking is available 24/7.</p>
+        <p>Tap Book on WhatsApp to chat with Avishka on +94 76 562 7939 and send your pickup, date, time and passengers. You get a confirmed price, usually within minutes. Booking is available 24/7.</p>
       </details>
       <details>
         <summary>Can we stop at waterfalls on the way to Ella?<svg class="icon"><use href="#i-chev"/></svg></summary>
@@ -412,7 +413,7 @@
         <ul>
           <li><a href="/#services">Services</a></li>
           <li><a href="/#pricing">Routes &amp; prices</a></li>
-          <li><a href="/#planner">Trip planner</a></li>
+          <li class="if-planner"><a href="/#planner">Trip planner</a></li>
           <li><a href="/#tours">Day tours</a></li>
           <li><a href="/#gallery">Gallery</a></li>
         <li><a href="/#fleet">Fleet</a></li>
